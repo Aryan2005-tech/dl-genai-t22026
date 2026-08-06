@@ -1,76 +1,71 @@
-# 🧠 Smart MCQ Solver Challenge
+# Smart MCQ Solver Challenge
 
-> **IITM Deep Learning & GenAI Term 2 2026** — A multi-milestone Kaggle competition project that progresses from classical NLP baselines to fine-tuned transformer models for automated multiple-choice question answering.
+IITM Deep Learning and GenAI Term 2 2026 -- A multi-milestone Kaggle competition project that progresses from classical NLP baselines to fine-tuned transformer models and ensemble methods for automated multiple-choice question answering.
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 dl-genai-t22026/
 ├── notebooks/
-│   └── milestone1.ipynb        # Milestone 1 — NLP Foundation & Semantic Similarity
+│   ├── dl-23f3001584-notebook-t22026.ipynb   # Main notebook (all milestones)
+│   └── milestone1.ipynb                      # Milestone 1 standalone
 ├── src/
 │   ├── __init__.py
-│   ├── preprocessing.py        # Text cleaning, tokenization, missing data handling
-│   ├── embeddings.py           # TF-IDF & Word2Vec embedding generation
-│   └── similarity.py           # Cosine similarity, mAP@K evaluation, submission formatting
-├── models/                     # Saved models (Word2Vec, etc.)
-├── reports/                    # Analysis reports & visualisations
+│   ├── preprocessing.py       # Text cleaning, tokenization, lemmatization
+│   ├── metrics.py             # MAP@3, accuracy, top-3 accuracy, submission formatting
+│   ├── bilstm_model.py        # BiLSTM with cross-attention model architecture
+│   ├── datasets.py            # PyTorch Dataset classes for BiLSTM and transformer models
+│   ├── training.py            # Training and evaluation loops for BiLSTM
+│   ├── deberta.py             # DeBERTa/RoBERTa tokenization, metrics, trainer setup
+│   ├── ensemble.py            # Weighted rank fusion ensemble
+│   └── rag.py                 # RAG pipeline: FAISS retrieval, prompt building, LLM parsing
+├── models/                    # Saved model checkpoints (gitignored)
+├── reports/                   # Analysis reports and visualisations
 ├── requirements.txt
 └── README.md
 ```
 
-## 🚀 Milestones
+## Milestones
 
-| # | Milestone | Status | Due Date |
-|---|-----------|--------|----------|
-| 1 | NLP Foundation & Semantic Similarity | ✅ Complete | Jun 30, 2026 |
-| 2 | Enter the Transformers | ⬜ Pending | Jul 1, 2026 |
-| 3 | Context Augmentation with RAG Pipelines | ⬜ Pending | Jul 8, 2026 |
-| 4 | Formulating MCQ Task & Fine-Tuning | ⬜ Pending | Jul 15, 2026 |
-| 5 | Ensembling | ⬜ Pending | Jul 21, 2026 |
-| 6 | Final Submission & Presentation | ⬜ Pending | Jul 26, 2026 |
+| Milestone | Description |
+|-----------|-------------|
+| 1 | NLP Foundation and Semantic Similarity (TF-IDF, Word2Vec, cosine similarity) |
+| 2 | BiLSTM with Cross-Attention trained from scratch |
+| 3 | RAG pipeline with FAISS retrieval and fine-tuned Qwen LLM |
+| 4 | DeBERTa/RoBERTa fine-tuning for multiple-choice classification |
+| 5 | Weighted rank fusion ensemble of all three models |
+| 6 | Final submission and model selection |
 
----
+## Models
 
-## 📦 Milestone 1: NLP Foundation & Semantic Similarity
+1. BiLSTM with Cross-Attention -- Custom model with shared embeddings, bidirectional LSTM encoders, multi-head cross-attention between prompt and options, and a feed-forward classifier.
 
-### What's Covered
+2. DeBERTa/RoBERTa Fine-Tuning -- Pre-trained transformer fine-tuned using HuggingFace AutoModelForMultipleChoice with early stopping.
 
-1. **Text Cleaning & Tokenization** — Lowercasing, URL/HTML removal, stop-word filtering, lemmatization via NLTK.
-2. **Missing Data Handling** — NaN text fields filled with empty strings to prevent pipeline errors.
-3. **TF-IDF Embeddings** — Sparse bag-of-words representation with unigram + bigram support.
-4. **Word2Vec Embeddings** — Dense 100-d sentence embeddings via averaged word vectors (Skip-Gram).
-5. **Cosine Similarity** — Measuring semantic similarity between a prompt and each answer option.
-6. **mAP@3 Evaluation** — Mean Average Precision at K=3, the competition metric.
-7. **Test Prediction & Submission** — Generate a Kaggle-format `submission.csv`.
+3. LLM + RAG (Retrieval-Augmented Generation) -- Sentence-transformer retrieval over training data with FAISS, few-shot prompting, and a fine-tuned Qwen 0.5B model with LoRA.
 
-### How to Run
+4. Ensemble -- Weighted rank fusion combining predictions from all three models, with weights proportional to each model's validation MAP@3.
+
+## Competition
+
+Smart MCQ Solver Challenge on Kaggle.
+
+- Task: Given a question prompt and 5 answer options (A to E), predict the top-3 most likely correct answers.
+- Metric: MAP@3 (Mean Average Precision at 3).
+- Submission format: id, prediction where prediction is space-separated top-3 labels (e.g. A C B).
+
+## How to Run
 
 ```bash
-# 1. Install dependencies
+# Install dependencies
 pip install -r requirements.txt
 
-# 2. Open the notebook (Kaggle or locally)
-jupyter notebook notebooks/milestone1.ipynb
+# Open the main notebook (Kaggle or locally)
+jupyter notebook notebooks/dl-23f3001584-notebook-t22026.ipynb
 ```
 
-> **Note:** The notebook uses Kaggle paths (`/kaggle/input/...`) by default.  
-> To run locally, update the data paths in the "Load Data" cell.
+The notebook uses Kaggle paths (/kaggle/input/...) by default. To run locally, update the data paths in the Load Data cell.
 
----
-
-## 🏆 Competition
-
-**[Smart MCQ Solver Challenge](https://www.kaggle.com/competitions/smart-mcq-solver-challenge)** on Kaggle.
-
-- **Task:** Given a question prompt and 5 answer options (A–E), predict the top-3 most likely correct answers.
-- **Metric:** mAP@3 (Mean Average Precision at 3).
-- **Submission Format:** `id, prediction` where prediction is space-separated top-3 labels (e.g., `A C B`).
-
----
-
-## 📝 License
+## License
 
 This project is for academic purposes as part of the IITM BS Degree programme.
