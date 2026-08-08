@@ -30,17 +30,6 @@ dl-genai-t22026/
 └── README.md
 ```
 
-## Milestones
-
-| Milestone | Description |
-|-----------|-------------|
-| 1 | NLP Foundation and Semantic Similarity (TF-IDF, Word2Vec, cosine similarity) |
-| 2 | BiLSTM with Cross-Attention trained from scratch |
-| 3 | RAG pipeline with FAISS retrieval and fine-tuned Qwen LLM |
-| 4 | DeBERTa/RoBERTa fine-tuning for multiple-choice classification |
-| 5 | Weighted rank fusion ensemble of all three models |
-| 6 | Final submission and model selection |
-
 ## Models
 
 1. BiLSTM with Cross-Attention -- Custom model with shared embeddings, bidirectional LSTM encoders, multi-head cross-attention between prompt and options, and a feed-forward classifier.
@@ -61,7 +50,7 @@ Smart MCQ Solver Challenge on Kaggle.
 
 ## Deployment
 
-The project includes a Streamlit web application (`app.py`) that provides an interactive interface for the ensemble model. On startup, the app automatically downloads fine-tuned model weights from Weights and Biases (DeBERTa v5 and BiLSTM) and the Qwen base model from Hugging Face.
+The project includes a Streamlit web application (`app.py`) that provides an interactive interface for the fine-tuned DeBERTa-v3 model. On startup, the app automatically downloads the fine-tuned DeBERTa v5 model weights from Weights and Biases.
 
 To run the app locally:
 
