@@ -38,7 +38,7 @@ def load_model():
 
     if not os.path.exists(os.path.join(model_path, "model.safetensors")) and \
        not os.path.exists(os.path.join(model_path, "pytorch_model.bin")):
-        st.info("Downloading DeBERTa v5 from Weights & Biases (approx 500MB)... This only happens once.")
+        print("Downloading DeBERTa v5 from Weights & Biases (approx 500MB)... This only happens once.")
         try:
             api = wandb.Api()
             artifact = api.artifact("iitm-genaiProject/23f3001584-t22026/best-model-files:v5")
@@ -47,7 +47,7 @@ def load_model():
             st.error(f"Download failed. Ensure WANDB_API_KEY is set. Error: {e}")
             return None
 
-    st.info("Loading DeBERTa model into memory...")
+    print("Loading DeBERTa model into memory...")
     return DebertaPredictor(model_path=model_path)
 
 
