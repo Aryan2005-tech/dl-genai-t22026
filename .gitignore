@@ -20,14 +20,16 @@ env/
 *.csv
 data/
 
-# Models (too large for git)
-models/*.model
-models/*.bin
+# Models (heavy weights excluded, config files allowed)
+*.safetensors
+*.bin
 *.pkl
+*.h5
 
 # OS files
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # IDE
 .vscode/
