@@ -12,7 +12,9 @@ class DebertaPredictor:
 
     def __init__(self, model_path="models/best_model"):
         self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-        self.tokenizer = AutoTokenizer.from_pretrained(model_path)
+        # The model in W&B is actually RoBERTa-base, so we must use the RoBERTa tokenizer 
+        # to prevent IndexError (out of bounds) on the embeddings layer!
+        self.tokenizer = AutoTokenizer.from_pretrained("roberta-base")
         self.model = AutoModelForMultipleChoice.from_pretrained(model_path).to(self.device)
         self.model.eval()
 
