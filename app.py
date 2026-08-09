@@ -2,7 +2,7 @@ import streamlit as st
 import os
 import wandb
 
-from src.inference import DebertaPredictor
+from src.inference import RobertaPredictor
 
 st.set_page_config(
     page_title="Smart MCQ Solver",
@@ -29,7 +29,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.title("Smart MCQ Solver")
-st.markdown("Fine-tuned **DeBERTa-v3-base** for multiple-choice question answering. Model weights are downloaded from Weights & Biases on first boot.")
+st.markdown("Fine-tuned **RoBERTa-v3-base** for multiple-choice question answering. Model weights are downloaded from Weights & Biases on first boot.")
 
 
 @st.cache_resource(show_spinner=False)
@@ -38,7 +38,7 @@ def load_model():
 
     if not os.path.exists(os.path.join(model_path, "model.safetensors")) and \
        not os.path.exists(os.path.join(model_path, "pytorch_model.bin")):
-        print("Downloading DeBERTa v5 from Weights & Biases (approx 500MB)... This only happens once.")
+        print("Downloading RoBERTa v5 from Weights & Biases (approx 500MB)... This only happens once.")
         try:
             api = wandb.Api()
             artifact = api.artifact("iitm-genaiProject/23f3001584-t22026/best-model-files:v5")
@@ -47,11 +47,11 @@ def load_model():
             st.error(f"Download failed. Ensure WANDB_API_KEY is set. Error: {e}")
             return None
 
-    print("Loading DeBERTa model into memory...")
-    return DebertaPredictor(model_path=model_path)
+    print("Loading RoBERTa model into memory...")
+    return RobertaPredictor(model_path=model_path)
 
 
-with st.spinner("Loading DeBERTa v5..."):
+with st.spinner("Loading RoBERTa v5..."):
     predictor = load_model()
 
 st.markdown("### Question Details")
@@ -72,14 +72,14 @@ if st.button("Generate Prediction", type="primary", use_container_width=True):
     elif not prompt or not opt_a or not opt_b:
         st.warning("Please enter a question and at least two options.")
     else:
-        with st.spinner("Running DeBERTa inference..."):
+        with st.spinner("Running RoBERTa inference..."):
             options = [opt_a, opt_b, opt_c, opt_d, opt_e]
             options = [o if o else "" for o in options]
             top3 = predictor.predict(prompt, options)
 
             st.markdown(f"""
             <div class="prediction-box">
-                <p style="margin:0; font-size:14px; opacity:0.8;">DEBERTA v5 PREDICTION</p>
+                <p style="margin:0; font-size:14px; opacity:0.8;">ROBERTA v5 PREDICTION</p>
                 <p class="prediction-text">Top Answer: Option {top3[0]}</p>
                 <p class="runner-up">Runner-ups: Option {top3[1]}, Option {top3[2]}</p>
             </div>

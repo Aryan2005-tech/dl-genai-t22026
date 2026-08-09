@@ -1,4 +1,4 @@
-"""Inference module for DeBERTa-v3 multiple-choice QA."""
+"""Inference module for RoBERTa-v3 multiple-choice QA."""
 
 import torch
 import numpy as np
@@ -7,13 +7,11 @@ from transformers import AutoTokenizer, AutoModelForMultipleChoice
 OPTION_LABELS = ['A', 'B', 'C', 'D', 'E']
 
 
-class DebertaPredictor:
-    """Loads a fine-tuned DeBERTa model and runs multiple-choice inference."""
+class RobertaPredictor:
+    """Loads a fine-tuned RoBERTa model and runs multiple-choice inference."""
 
     def __init__(self, model_path="models/best_model"):
         self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-        # The model in W&B is actually RoBERTa-base, so we must use the RoBERTa tokenizer 
-        # to prevent IndexError (out of bounds) on the embeddings layer!
         self.tokenizer = AutoTokenizer.from_pretrained("roberta-base")
         self.model = AutoModelForMultipleChoice.from_pretrained(model_path).to(self.device)
         self.model.eval()

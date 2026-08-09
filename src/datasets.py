@@ -34,7 +34,7 @@ class MCQDataset(Dataset):
 
 
 class MCQTransformerDataset(Dataset):
-    """Dataset for transformer models (DeBERTa/RoBERTa) using pre-tokenized tensors."""
+    """Dataset for transformer models (RoBERTa/RoBERTa) using pre-tokenized tensors."""
 
     def __init__(self, encoded_data):
         self.input_ids = encoded_data['input_ids']

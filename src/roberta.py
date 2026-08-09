@@ -1,4 +1,4 @@
-"""DeBERTa/RoBERTa fine-tuning utilities for multiple-choice QA."""
+"""RoBERTa/RoBERTa fine-tuning utilities for multiple-choice QA."""
 
 import torch
 import numpy as np
@@ -36,7 +36,7 @@ def preprocess_mcq(df, tokenizer, max_length=256, has_labels=True):
     return result
 
 
-def compute_metrics_deberta(eval_pred):
+def compute_metrics_roberta(eval_pred):
     """Custom metrics function for HuggingFace Trainer."""
     logits, labels = eval_pred
     pred_indices = np.argsort(-logits, axis=1)
@@ -80,6 +80,6 @@ def build_trainer(model, train_ds, val_ds, config, output_dir):
     return Trainer(
         model=model, args=training_args,
         train_dataset=train_ds, eval_dataset=val_ds,
-        compute_metrics=compute_metrics_deberta,
+        compute_metrics=compute_metrics_roberta,
         callbacks=[EarlyStoppingCallback(early_stopping_patience=2)],
     )

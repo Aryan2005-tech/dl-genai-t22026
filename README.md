@@ -16,13 +16,13 @@ dl-genai-t22026/
 │   ├── bilstm_model.py        # BiLSTM with cross-attention model architecture
 │   ├── datasets.py            # PyTorch Dataset classes for BiLSTM and transformer models
 │   ├── training.py            # Training and evaluation loops for BiLSTM
-│   ├── deberta.py             # DeBERTa/RoBERTa tokenization, metrics, trainer setup
+│   ├── roberta.py             # RoBERTa tokenization, metrics, trainer setup
 │   ├── ensemble.py            # Weighted rank fusion ensemble
 │   ├── rag.py                 # RAG pipeline: FAISS retrieval, prompt building, LLM parsing
 │   └── inference.py           # Inference wrapper for deployment
 ├── models/
 │   ├── Bilstm/                # BiLSTM model weights and vocabulary
-│   ├── Deberta/               # DeBERTa configuration files
+│   ├── Roberta/               # RoBERTa configuration files
 │   └── Qwen/                  # Qwen LoRA adapter configuration and tokenizer
 ├── app.py                     # Streamlit web application
 ├── reports/                   # Analysis reports and visualisations
@@ -34,7 +34,7 @@ dl-genai-t22026/
 
 1. BiLSTM with Cross-Attention -- Custom model with shared embeddings, bidirectional LSTM encoders, multi-head cross-attention between prompt and options, and a feed-forward classifier.
 
-2. DeBERTa/RoBERTa Fine-Tuning -- Pre-trained transformer fine-tuned using HuggingFace AutoModelForMultipleChoice with early stopping.
+2. RoBERTa Fine-Tuning -- Pre-trained transformer fine-tuned using HuggingFace AutoModelForMultipleChoice with early stopping.
 
 3. LLM + RAG (Retrieval-Augmented Generation) -- Sentence-transformer retrieval over training data with FAISS, few-shot prompting, and a fine-tuned Qwen 0.5B model with LoRA.
 
@@ -50,7 +50,7 @@ Smart MCQ Solver Challenge on Kaggle.
 
 ## Deployment
 
-The project includes a Streamlit web application (`app.py`) that provides an interactive interface for the fine-tuned DeBERTa-v3 model. On startup, the app automatically downloads the fine-tuned DeBERTa v5 model weights from Weights and Biases.
+The project includes a Streamlit web application (`app.py`) that provides an interactive interface for the fine-tuned RoBERTa-base model. On startup, the app automatically downloads the fine-tuned RoBERTa model weights from Weights and Biases.
 
 To run the app locally:
 
